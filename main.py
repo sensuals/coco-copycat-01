@@ -29,7 +29,23 @@ ENTRY = (
 )
 
 
+NOTES = (
+    "Sicilian orange", "bergamot", "May rose", "jasmine", "lychee",
+    "patchouli", "vetiver", "vanilla", "white musk",
+)
+
+
+def check_entry(text: str) -> None:
+    """Guard the contest gate: 1-800 chars, all nine notes named."""
+    if not 1 <= len(text) <= 800 or not text.strip():
+        raise ValueError(f"entry length {len(text)} outside 1-800")
+    missing = [note for note in NOTES if note not in text]
+    if missing:
+        raise ValueError(f"entry misses notes: {', '.join(missing)}")
+
+
 def main() -> None:
+    check_entry(ENTRY)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
